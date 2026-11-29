@@ -80,10 +80,10 @@ def generate_launch_description():
         for name, x, y in colored_trash
     ]
 
-     delayed_spawn = TimerAction(
+    delayed_spawn = TimerAction(
         period=3.0,
-        actions=[[spawn_model]
-     )
+        actions=[spawn_model]
+    )
 
     delayed_robot_spawn = TimerAction(
         period=6.0,
