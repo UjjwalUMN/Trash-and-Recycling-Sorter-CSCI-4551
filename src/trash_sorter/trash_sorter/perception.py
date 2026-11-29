@@ -1,7 +1,11 @@
+import math
 import numpy as np
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
+from tf2_ros import TransformException
+from tf2_ros.buffer import Buffer
+from tf2_ros.transform_listener import TransformListener
 
 # Each color: (lowest R, G, B), (highest R, G, B)
 # The range is to account for lighting and shadows
@@ -15,7 +19,7 @@ COLORS = {
 
 def getPosition(u, v, width, height):
     # Camera geometry: focal length f (pixels) and principal point (x, y)
-    f = (width / 2) / np.tan(1.02974 / 2) # FOV = 1.02074 from waffle model.sdf
+    f = (width / 2) / np.tan(1.02974 / 2) # FOV = 1.02974 from waffle model.sdf
     x = width / 2
     y = height / 2
     if (v - y) <= 0: # prevent /0 and negative distances
@@ -33,14 +37,78 @@ def getPosition(u, v, width, height):
 
     return forward, left
 
+# This method was created by following this tutorial: https://automaticaddison.com/how-to-create-a-tf-listener-using-ros-2-and-python/
+def eulerFromQuaternion(x, y, z, w):
+    t0 = +2.0 * (w * x + y * z)
+    t1 = +1.0 - 2.0 * (x * x + y * y)
+    rollX = math.atan2(t0, t1)
+      
+    t2 = +2.0 * (w * y - z * x)
+    t2 = +1.0 if t2 > +1.0 else t2
+    t2 = -1.0 if t2 < -1.0 else t2
+    pitchY = math.asin(t2)
+     
+    t3 = +2.0 * (w * z + x * y)
+    t4 = +1.0 - 2.0 * (y * y + z * z)
+    yawZ = math.atan2(t3, t4)
+     
+    return rollX, pitchY, yawZ # in radians
+
+# rotation about Z (up and down) using basic Z rotation matrix
+def rotateZ(theta):
+    R_z = np.array([[math.cos(theta), -math.sin(theta), 0], 
+                   [math.sin(theta), math.cos(theta), 0],
+                   [0, 0, 1]])
+    return R_z
 
 class Perception(Node):
 
     def __init__(self):
         super().__init__('perception')
-        self.create_subscription(Image, '/camera/image_raw', self.image_callback, 10)
+        self.create_subscription(Image, '/camera/image_raw', self.imageCallback, 10)
+        self.tf_buffer = Buffer()
+        self.tf_listener = TransformListener(self.tf_buffer, self)
 
-    def image_callback(self, msg):
+    # converts position relative to robot (F1), to a position (x, y) in odom (F0)
+    # based on on_timer() from Addison's tutorial (linked above)
+    def toFixedFrame(self, forward, left):
+        from_frame_rel = 'base_footprint'
+        to_frame_rel = 'odom'
+
+        trans = None
+     
+        try:
+            now = rclpy.time.Time()
+            trans = self.tf_buffer.lookup_transform(
+                        to_frame_rel,
+                        from_frame_rel,
+                        now)
+        except TransformException as ex:
+            self.get_logger().info(
+                f'Could not transform {to_frame_rel} to {from_frame_rel}: {ex}')
+            return None
+
+        currentX = trans.transform.translation.x
+        currentY = trans.transform.translation.y
+        currentZ = trans.transform.translation.z
+        roll, pitch, yaw = eulerFromQuaternion( # since flat surface, the roll and pitch are 0 and not used
+            trans.transform.rotation.x,
+            trans.transform.rotation.y,
+            trans.transform.rotation.z,
+            trans.transform.rotation.w)
+        currentYaw = yaw
+
+        # Rigid motion from the robot frame F1 (base_footprint) to the fixed frame
+        # F0 (odom): p0 = R01 p1 + d01.
+        R01 = rotateZ(currentYaw)                   
+        d01 = np.array([currentX, currentY, currentZ])
+        p1 = np.array([forward, left, 0.0])  
+        p0 = R01 @ p1 + d01
+
+        return p0[0], p0[1]
+
+
+    def imageCallback(self, msg):
         image = np.frombuffer(msg.data, np.uint8).reshape(msg.height, msg.width, 3)
 
         for color, (low, high) in COLORS.items():
@@ -51,9 +119,11 @@ class Perception(Node):
                 position = getPosition(cols.mean(), rows.max(), msg.width, msg.height)
                 if position is not None:
                     forward, left = position
+                    fixed = self.toFixedFrame(forward, left)
                     # for testing
-                    self.get_logger().info(
-                        f'{color}: {forward} m ahead, {left} m left of the robot')
+                    if fixed is not None:
+                        self.get_logger().info(
+                        f'{color}: ({fixed[0]}, {fixed[1]})')
 
 
 def main():
