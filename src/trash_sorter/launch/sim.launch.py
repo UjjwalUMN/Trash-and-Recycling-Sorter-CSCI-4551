@@ -41,8 +41,8 @@ def generate_launch_description():
             '-y', '0.0',
             '-z', '0.5',
         ],
-    output='screen'
-)
+        output='screen'
+    )
 
     # TurtleBot3 waffle on top of the platform (platform top is z = 2.452)
     robot_sdf = os.path.join(tb3_models_path, 'turtlebot3_waffle', 'model.sdf')
@@ -82,7 +82,7 @@ def generate_launch_description():
 
      delayed_spawn = TimerAction(
         period=3.0,
-        actions=[spawn_model]
+        actions=[[spawn_model]
      )
 
     delayed_robot_spawn = TimerAction(
