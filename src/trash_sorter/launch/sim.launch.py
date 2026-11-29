@@ -88,6 +88,5 @@ def generate_launch_description():
     return LaunchDescription([
         set_gz_resource_path,
         gz_sim,
-        delayed_spawn,
         delayed_robot_spawn,
     ])
