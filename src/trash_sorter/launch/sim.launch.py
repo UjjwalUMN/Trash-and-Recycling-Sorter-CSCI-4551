@@ -41,21 +41,6 @@ def generate_launch_description():
             '-y', '0.0',
             '-z', '0.5',
         ],
-        output='screen'
-    )
-
-    can_sdf = os.path.join(models_path, 'can', 'model.sdf')
-    spawn_can = Node(
-    package='ros_gz_sim',
-    executable='create',
-    arguments=[
-        '-world', 'default',
-        '-name', 'soda_can_1',
-        '-file', can_sdf,
-        '-x', '-2.4095',
-        '-y', '13.39',
-        '-z', '3.275',
-    ],
     output='screen'
 )
 
@@ -77,7 +62,7 @@ def generate_launch_description():
 
     # Colored trash for perception: (model folder, x, y)
     colored_trash = [('boot', 1.5, 0.5), ('fruit', 2.0, -0.6),
-                    ('can_blue', 2.5, 1.2), ('can_magenta', 3.0, -1.5)]
+                    ('banana', 2.5, 1.2), ('can', 3.0, -1.5)]
     spawn_colored_trash = [
         Node(
             package='ros_gz_sim',
@@ -94,12 +79,6 @@ def generate_launch_description():
         )
         for name, x, y in colored_trash
     ]
-
-
-    delayed_spawn = TimerAction(
-        period=3.0,
-        actions=[spawn_model, spawn_can]
-    )
 
     delayed_robot_spawn = TimerAction(
         period=6.0,
