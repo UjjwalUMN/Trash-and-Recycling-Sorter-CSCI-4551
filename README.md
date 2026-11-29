@@ -82,3 +82,4 @@ All project code lives in one package, `src/trash_sorter/`:
 Some models used in this simulation come from: app.gazebosim.org
 - https://app.gazebosim.org/GoogleResearch/fuel/models/Tory_Burch_Kiernan_Riding_Boot
 - https://app.gazebosim.org/Gambit/fuel/models/Orange
+- https://app.gazebosim.org/mjcarroll/fuel/models/Banana%20for%20Scale
