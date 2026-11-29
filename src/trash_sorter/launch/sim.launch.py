@@ -80,6 +80,11 @@ def generate_launch_description():
         for name, x, y in colored_trash
     ]
 
+     delayed_spawn = TimerAction(
+        period=3.0,
+        actions=[spawn_model]
+     )
+
     delayed_robot_spawn = TimerAction(
         period=6.0,
         actions=[spawn_robot] + spawn_colored_trash
@@ -88,5 +93,6 @@ def generate_launch_description():
     return LaunchDescription([
         set_gz_resource_path,
         gz_sim,
+        delayed_spawn,
         delayed_robot_spawn,
     ])
