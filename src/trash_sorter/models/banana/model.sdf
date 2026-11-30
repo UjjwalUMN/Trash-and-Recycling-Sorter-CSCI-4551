@@ -1,0 +1,39 @@
+<?xml version='1.0' ?>
+<sdf version="1.6">
+    <model name="Banana for Scale">
+        <static>false</static>
+        <link name="link">
+            <inertial>
+                <mass>0.1</mass>
+                <inertia>
+                    <ixx>0.00033</ixx>
+                    <iyy>0.00033</iyy>
+                    <izz>0.00015</izz>
+                    <ixy>0</ixy>
+                    <ixz>0</ixz>
+                    <iyz>0</iyz>
+                </inertia>
+            </inertial>
+            <collision name="collision">
+                <geometry>
+                    <mesh>
+                        <uri>meshes/Banana.dae</uri>
+                        <scale>2 2 2</scale>
+                    </mesh>
+                </geometry>
+            </collision>
+            <visual name="visual">
+                <geometry>
+                    <mesh>
+                        <uri>meshes/Banana.dae</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>1.0, 1.0, 0.0, 1.0</ambient>
+                    <diffuse>1.0, 1.0, 0.0, 1.0</diffuse>
+                    <specular>0.1 0.1 0.1 1</specular>
+                </material>
+            </visual>
+        </link>
+    </model>
+</sdf>

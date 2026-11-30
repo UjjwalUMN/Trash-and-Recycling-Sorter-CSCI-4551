@@ -44,21 +44,6 @@ def generate_launch_description():
         output='screen'
     )
 
-    can_sdf = os.path.join(models_path, 'can', 'model.sdf')
-    spawn_can = Node(
-    package='ros_gz_sim',
-    executable='create',
-    arguments=[
-        '-world', 'default',
-        '-name', 'soda_can_1',
-        '-file', can_sdf,
-        '-x', '-2.4095',
-        '-y', '13.39',
-        '-z', '3.275',
-    ],
-    output='screen'
-)
-
     # TurtleBot3 waffle on top of the platform (platform top is z = 2.452)
     robot_sdf = os.path.join(tb3_models_path, 'turtlebot3_waffle', 'model.sdf')
     spawn_robot = Node(
@@ -76,8 +61,9 @@ def generate_launch_description():
     )
 
     # Colored trash for perception: (model folder, x, y)
-    colored_trash = [('boot', 1.5, 0.5), ('fruit', 2.0, -0.6),
-                    ('can_blue', 2.5, 1.2), ('can_magenta', 3.0, -1.5)]
+    colored_trash = [('boot', 1.5, 0.5), ('orange', 2.0, -0.6),
+                    ('banana', 2.5, 1.2), ('can', 3.0, -1.5),
+                    ('bottle', 3.5, 1.5), ('cardboard', 1.2, -1.0)]
     spawn_colored_trash = [
         Node(
             package='ros_gz_sim',
@@ -95,10 +81,9 @@ def generate_launch_description():
         for name, x, y in colored_trash
     ]
 
-
     delayed_spawn = TimerAction(
         period=3.0,
-        actions=[spawn_model, spawn_can]
+        actions=[spawn_model]
     )
 
     delayed_robot_spawn = TimerAction(
