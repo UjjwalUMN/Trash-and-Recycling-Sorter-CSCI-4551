@@ -6,6 +6,7 @@ from sensor_msgs.msg import Image
 from tf2_ros import TransformException
 from tf2_ros.buffer import Buffer
 from tf2_ros.transform_listener import TransformListener
+from geometry_msgs.msg import Pose, PoseArray
 
 # Each color: (lowest R, G, B), (highest R, G, B), corresponding bin
 # The range is to account for lighting and shadows
@@ -69,6 +70,12 @@ class Perception(Node):
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
 
+        # publishers
+        self.publisherLandfill = self.create_publisher(PoseArray, '/trash/landfill', 10)
+        self.publisherCompost = self.create_publisher(PoseArray, '/trash/compost', 10)
+        self.publisherRecycle = self.create_publisher(PoseArray, '/trash/recycling', 10)
+        self.publisherPaper = self.create_publisher(PoseArray, '/trash/paper', 10)
+
     # converts position relative to robot (F1), to a position (x, y) in odom (F0)
     # based on on_timer() from Addison's tutorial (linked above)
     def toFixedFrame(self, forward, left):
@@ -109,11 +116,17 @@ class Perception(Node):
 
 
     def imageCallback(self, msg):
-        image = np.frombuffer(msg.data, np.uint8).reshape(msg.height, msg.width, 3)
+        image = np.frombuffer(msg.data, dtype=np.uint8).reshape(msg.height, msg.width, 3) 
+        # convert msg data into a matrix representation of an Image with RGB pixels
 
         for color, (low, high, binName) in COLOR_TO_BIN.items():
             mask = np.all((image >= low) & (image <= high), axis=2)
             rows, cols = np.nonzero(mask)
+
+            poseArray = PoseArray()
+            poseArray.header.stamp = msg.header.stamp
+            poseArray.header.frame_id = 'odom'
+
             if len(cols) > 0:
                 # Bottom-centre of the item = where it touches the table
                 position = getPosition(cols.mean(), rows.max(), msg.width, msg.height)
@@ -122,13 +135,34 @@ class Perception(Node):
                     fixed = self.toFixedFrame(forward, left)
                     # for testing
                     if fixed is not None:
-                        self.get_logger().info(
-                        f'{color} -> {binName} bin: odom ({fixed[0]:.2f}, {fixed[1]:.2f})')
+                        # self.get_logger().info(
+                        # f'{color} -> {binName} bin: odom ({fixed[0]:.2f}, {fixed[1]:.2f})')
+                        pose = Pose()
+                        pose.position.x = fixed[0]
+                        pose.position.y = fixed[1]
+                        poseArray.poses.append(pose)
+
+            if binName == 'landfill':
+                self.publisherLandfill.publish(poseArray)
+            elif binName == 'compost':
+                self.publisherCompost.publish(poseArray)
+            elif binName == 'recycling':
+                        self.publisherRecycle.publish(poseArray)
+            elif binName == 'paper':
+                        self.publisherPaper.publish(poseArray)
+
+
+            # for testing
+            for p in poseArray.poses:
+                self.get_logger().info(f'Publishing /trash/{binName} ({color}): {p.position.x:.2f}, {p.position.y:.2f}')
+
 
 
 def main():
     rclpy.init()
-    rclpy.spin(Perception())
+    perception = Perception()
+    rclpy.spin(perception)
+    perception.destroy_node()
     rclpy.shutdown()
 
 
