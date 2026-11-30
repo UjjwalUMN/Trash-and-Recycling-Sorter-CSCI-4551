@@ -26,8 +26,8 @@
         <!-- Overrides the dark leather texture with a solid color so perception
              can see it. Delete this block to get the real texture back. -->
         <material>
-          <ambient>0 0.0 0.0 1</ambient>
-          <diffuse>0 0.0 0.0 1</diffuse>
+          <ambient>1.0 0.0 0.0 1</ambient>
+          <diffuse>1.0 0.0 0.0 1</diffuse>
           <specular>0.1 0.1 0.1 1</specular>
         </material>
       </visual>
