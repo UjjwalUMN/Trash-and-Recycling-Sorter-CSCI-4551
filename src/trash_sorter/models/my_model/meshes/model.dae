@@ -36,7 +36,7 @@
               <color sid="emission">0 0 0 1</color>
             </emission>
             <diffuse>
-              <color sid="diffuse">0.8000157 0 0.6353276 1</color>
+              <color sid="diffuse">0.5 0.5 0.5 1</color>
             </diffuse>
             <index_of_refraction>
               <float sid="ior">1.5</float>
@@ -87,7 +87,7 @@
               <color sid="emission">0 0 0 1</color>
             </emission>
             <diffuse>
-              <color sid="diffuse">0.8000157 0.01616857 0.007213448 1</color>
+              <color sid="diffuse">0.5 0.5 0.5 1</color>
             </diffuse>
             <index_of_refraction>
               <float sid="ior">1.5</float>
@@ -121,7 +121,7 @@
               <color sid="emission">0 0 0 1</color>
             </emission>
             <diffuse>
-              <color sid="diffuse">0 0.0236302 0.800023 1</color>
+              <color sid="diffuse">0.5 0.5 0.5 1</color>
             </diffuse>
             <index_of_refraction>
               <float sid="ior">1.5</float>
@@ -206,7 +206,7 @@
               <color sid="emission">0 0 0 1</color>
             </emission>
             <diffuse>
-              <color sid="diffuse">0.007237947 0.800023 0 1</color>
+              <color sid="diffuse">0.5 0.5 0.5 1</color>
             </diffuse>
             <index_of_refraction>
               <float sid="ior">1.5</float>
@@ -308,7 +308,7 @@
               <color sid="emission">0 0 0 1</color>
             </emission>
             <diffuse>
-              <color sid="diffuse">0.9573259 0.9573259 0.9573259 1</color>
+              <color sid="diffuse">0.5 0.5 0.5 1</color>
             </diffuse>
             <index_of_refraction>
               <float sid="ior">1.5</float>
