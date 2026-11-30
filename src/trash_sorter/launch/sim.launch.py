@@ -61,8 +61,8 @@ def generate_launch_description():
     )
 
     # Colored trash for perception: (model folder, x, y)
-    colored_trash = [('boot', 1.5, 0.5), ('fruit', 2.0, -0.6),
-                    ('banana', 2.5, 1.2), ('can', 3.0, -1.5)]
+    colored_trash = [('boot', 1.5, 0.5), ('orange', 2.0, -0.6),
+                    ('banana', 2.5, 1.2), ('can', 3.0, -1.5), ('bottle', 3.5, 1.5)]
     spawn_colored_trash = [
         Node(
             package='ros_gz_sim',

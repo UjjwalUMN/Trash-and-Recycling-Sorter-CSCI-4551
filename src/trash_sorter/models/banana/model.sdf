@@ -1,13 +1,24 @@
 <?xml version='1.0' ?>
 <sdf version="1.6">
     <model name="Banana for Scale">
-        <static>true</static>
+        <static>false</static>
         <link name="link">
+            <inertial>
+                <mass>0.1</mass>
+                <inertia>
+                    <ixx>0.00033</ixx>
+                    <iyy>0.00033</iyy>
+                    <izz>0.00015</izz>
+                    <ixy>0</ixy>
+                    <ixz>0</ixz>
+                    <iyz>0</iyz>
+                </inertia>
+            </inertial>
             <collision name="collision">
-                <pose>0 0 0.12 0 0 1.5708</pose>
                 <geometry>
                     <mesh>
                         <uri>meshes/Banana.dae</uri>
+                        <scale>2 2 2</scale>
                     </mesh>
                 </geometry>
             </collision>
