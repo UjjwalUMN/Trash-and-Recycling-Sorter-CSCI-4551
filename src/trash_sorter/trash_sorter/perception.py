@@ -7,13 +7,13 @@ from tf2_ros import TransformException
 from tf2_ros.buffer import Buffer
 from tf2_ros.transform_listener import TransformListener
 
-# Each color: (lowest R, G, B), (highest R, G, B)
+# Each color: (lowest R, G, B), (highest R, G, B), corresponding bin
 # The range is to account for lighting and shadows
-COLORS = {
-    'red':     ((60, 0, 0), (255, 50, 50)),
-    'green':   ((0, 60, 0), (50, 255, 50)),
-    'blue':    ((0, 0, 60), (50, 50, 255)),
-    'magenta': ((60, 0, 60), (255, 50, 255)),
+COLOR_TO_BIN = {
+    'red':     ((60, 0, 0), (255, 50, 50), 'landfill'),     # boot
+    'green':   ((0, 60, 0), (50, 255, 50), 'compost'),      # banana, orange
+    'blue':    ((0, 0, 60), (50, 50, 255), 'recycling'),    # cans
+    'magenta': ((60, 0, 60), (255, 50, 255), 'paper'),      # cardboard
 }
 
 
@@ -111,7 +111,7 @@ class Perception(Node):
     def imageCallback(self, msg):
         image = np.frombuffer(msg.data, np.uint8).reshape(msg.height, msg.width, 3)
 
-        for color, (low, high) in COLORS.items():
+        for color, (low, high, binName) in COLOR_TO_BIN.items():
             mask = np.all((image >= low) & (image <= high), axis=2)
             rows, cols = np.nonzero(mask)
             if len(cols) > 0:
@@ -123,7 +123,7 @@ class Perception(Node):
                     # for testing
                     if fixed is not None:
                         self.get_logger().info(
-                        f'{color}: ({fixed[0]}, {fixed[1]})')
+                        f'{color} -> {binName} bin: odom ({fixed[0]:.2f}, {fixed[1]:.2f})')
 
 
 def main():
