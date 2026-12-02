@@ -9,6 +9,7 @@ A ROS 2 simulation of a robot that sorts waste items into landfill, compost, rec
 - Ubuntu 24.04
 - ROS 2 Jazzy with Gazebo Harmonic
 - TurtleBot3 packages
+- Python libraries specified in packages.xml
 ## Environment Setup
  
 Add these lines to the end of `~/.bashrc`, skipping any that are already there:

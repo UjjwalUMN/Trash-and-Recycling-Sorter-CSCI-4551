@@ -20,6 +20,7 @@
   <exec_depend>ros_gz_image</exec_depend>
   <exec_depend>python3-numpy</exec_depend>
   <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
 
   <!-- Simulation (used by launch/sim.launch.py) -->
   <exec_depend>turtlebot3_gazebo</exec_depend>
