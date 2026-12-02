@@ -7,6 +7,7 @@ from tf2_ros import TransformException
 from tf2_ros.buffer import Buffer
 from tf2_ros.transform_listener import TransformListener
 from geometry_msgs.msg import Pose, PoseArray
+import cv2 as cv
 
 # Each color: (lowest R, G, B), (highest R, G, B), corresponding bin
 # The range is to account for lighting and shadows
@@ -16,6 +17,34 @@ COLOR_TO_BIN = {
     'blue':    ((0, 0, 60), (50, 50, 255), 'recycling'),    # cans
     'magenta': ((60, 0, 60), (255, 50, 255), 'paper'),      # cardboard
 }
+
+# This function was made using the tutorial: https://pyimagesearch.com/2021/02/22/opencv-connected-component-labeling-and-analysis/
+# This function differentiates between two trash objects of the same color present within a single image
+# and it finds each distinct objects bottom most pixel, where it touches the table, to pass into
+# getPosition
+def differentiateObjects(image, low, high):
+    thresh = cv.inRange(image, np.array(low), np.array(high))
+    output = cv.connectedComponentsWithStats(thresh, 4, cv.CV_32S)
+    (numLabels, labels, stats, centroids) = output
+
+    items = []
+
+    for i in range(1, numLabels):
+        x = stats[i, cv.CC_STAT_LEFT]
+        y = stats[i, cv.CC_STAT_TOP]
+        h = stats[i, cv.CC_STAT_HEIGHT]
+        w = stats[i, cv.CC_STAT_WIDTH]
+        area = stats[i, cv.CC_STAT_AREA]
+
+        if area > 20: # to account for stray pixels
+            midCol = x + w / 2 
+            bottomRow = y + h - 1
+            bottomCenterPixel = (midCol, bottomRow) # the bottom center pixel of the trash object (where it touches the table)
+            items.append(bottomCenterPixel)
+
+    return items
+
+
 
 
 def getPosition(u, v, width, height):
@@ -120,19 +149,14 @@ class Perception(Node):
         # convert msg data into a matrix representation of an Image with RGB pixels
 
         for color, (low, high, binName) in COLOR_TO_BIN.items():
-            mask = np.all((image >= low) & (image <= high), axis=2)
-            rows, cols = np.nonzero(mask)
-
             poseArray = PoseArray()
             poseArray.header.stamp = msg.header.stamp
             poseArray.header.frame_id = 'odom'
 
-            if len(cols) > 0:
-                # Bottom-centre of the item = where it touches the table
-                position = getPosition(cols.mean(), rows.max(), msg.width, msg.height)
+            for u, v in differentiateObjects(image, low, high):
+                position = getPosition(u, v, msg.width, msg.height)
                 if position is not None:
-                    forward, left = position
-                    fixed = self.toFixedFrame(forward, left)
+                    fixed = self.toFixedFrame(position[0], position[1])
                     # for testing
                     if fixed is not None:
                         # self.get_logger().info(

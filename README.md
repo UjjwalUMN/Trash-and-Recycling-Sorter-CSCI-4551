@@ -1,6 +1,6 @@
 # Trash and Recycling Sorter
  
-A ROS 2 simulation of a robot that sorts waste items into recycling, organic, and trash bins.
+A ROS 2 simulation of a robot that sorts waste items into landfill, compost, recycling, and paper bins.
  
 **Team:** Zoe Bel, Sophia Leese, Ujjwal Raghuvanshi
  
@@ -9,6 +9,7 @@ A ROS 2 simulation of a robot that sorts waste items into recycling, organic, an
 - Ubuntu 24.04
 - ROS 2 Jazzy with Gazebo Harmonic
 - TurtleBot3 packages
+- Python libraries specified in packages.xml
 ## Environment Setup
  
 Add these lines to the end of `~/.bashrc`, skipping any that are already there:
@@ -38,9 +39,7 @@ git clone git@github.com:UjjwalUMN/Trash-and-Recycling-Sorter-CSCI-4551.git sort
 cd ~/sorter_ws
 colcon build
 ```
- 
-A `listing git files failed` warning during the build is harmless.
- 
+
 ## Source
  
 Run this in every new terminal you use for the project:
@@ -49,14 +48,6 @@ Run this in every new terminal you use for the project:
 cd ~/sorter_ws
 source install/local_setup.bash
 ```
- 
-Check that the packages are found:
- 
-```bash
-ros2 pkg list | grep trash_sorter
-```
- 
-You should see `trash_sorter`.
 
 ## Launching Gazebo Environment
 
@@ -68,7 +59,7 @@ ros2 launch trash_sorter sim.launch.py
  
 ## Running Perception
 
-The perception node watches the robot's camera and reports which colored items it sees and where they are in the image.
+The perception node watches the robot's camera, finds the colored trash items, works out where each one is on the table, and publishes their positions, one topic per bin.
 
 Start the simulation first (see above). Then, in a second terminal:
 
@@ -78,14 +69,22 @@ source install/local_setup.bash
 ros2 run trash_sorter perception
 ```
 
-For each camera image it prints the color of every item it finds and the pixel where the item touches the table (column, row), for example:
+Each trash color goes in one bin. The bins themselves are grey, so they are never detected as trash.
+
+Every camera image, each topic gets a `geometry_msgs/PoseArray` with the position of every item for that bin that is in view, in the `odom` frame (x, y in meters, no z since flat table). The node also prints each position, for testing purposes:
 
 ```
-[INFO] [perception]: red at pixel (210, 495)
-[INFO] [perception]: green at pixel (1162, 463)
+[INFO] [perception]: Publishing /trash/landfill (red): 1.38, 0.49
+[INFO] [perception]: Publishing /trash/compost (green): 2.35, 1.10
 ```
 
-Colors detected: red, green, blue, magenta. The color ranges are in `COLORS` at the top of `src/trash_sorter/trash_sorter/perception.py`.
+To see what a topic publishes:
+
+```bash
+ros2 topic echo /trash/compost
+```
+
+The RGB color ranges, to account for shading and lighting, and the color-to-bin mapping are in `COLOR_TO_BIN` at the top of `src/trash_sorter/trash_sorter/perception.py`.
 
 ## Layout
  
