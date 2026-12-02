@@ -18,7 +18,7 @@ COLOR_TO_BIN = {
     'magenta': ((60, 0, 60), (255, 50, 255), 'paper'),      # cardboard
 }
 
-# This function was made using the tutorial: https://pyimagesearch.com/2021/02/22/opencv-connected-component-labeling-and-analysis/
+# This function was made with the help of this tutorial: https://pyimagesearch.com/2021/02/22/opencv-connected-component-labeling-and-analysis/
 # This function differentiates between two trash objects of the same color present within a single image
 # and it finds each distinct objects bottom most pixel, where it touches the table, to pass into
 # getPosition
@@ -67,7 +67,7 @@ def getPosition(u, v, width, height):
 
     return forward, left
 
-# This method was created by following this tutorial: https://automaticaddison.com/how-to-create-a-tf-listener-using-ros-2-and-python/
+# This method was created with the help of this tutorial: https://automaticaddison.com/how-to-create-a-tf-listener-using-ros-2-and-python/
 def eulerFromQuaternion(x, y, z, w):
     t0 = +2.0 * (w * x + y * z)
     t1 = +1.0 - 2.0 * (x * x + y * y)
