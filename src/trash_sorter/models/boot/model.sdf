@@ -6,17 +6,20 @@
     <static>false</static>
     <link name="link">
       <inertial>
-        <pose>0 0 0.148 0 0 0</pose>
-        <mass>0.8</mass>
+        <pose>0 0 0.08 0 0 0</pose>
+        <mass>0.35</mass>
         <inertia>
-          <ixx>0.0109</ixx><iyy>0.0065</iyy><izz>0.0057</izz>
+          <ixx>0.0045</ixx><iyy>0.0028</iyy><izz>0.0022</izz>
           <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
         </inertia>
       </inertial>
       <collision name="collision">
         <pose>0 0 0.148 0 0 0</pose>
         <geometry>
-          <box><size>0.10 0.275 0.296</size></box>
+          <cylinder>
+            <radius>0.015</radius>
+            <length>0.275</length>
+          </cylinder>
         </geometry>
       </collision>
       <visual name="visual">
