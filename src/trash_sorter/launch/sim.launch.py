@@ -13,6 +13,9 @@ def generate_launch_description():
 
     models_path = os.path.join(pkg_share, 'models')
     tb3_models_path = os.path.join(tb3_share, 'models')
+    robot_sdf = os.path.join(
+        models_path, 'turtlebot3_waffle_custom', 'model.sdf'
+    )  
     existing_gz_path = os.environ.get('GZ_SIM_RESOURCE_PATH', '')
     gz_resource_path = f'{models_path}:{tb3_models_path}:{existing_gz_path}'
 
@@ -45,7 +48,6 @@ def generate_launch_description():
     )
 
     # TurtleBot3 waffle on top of the platform (platform top is z = 2.452)
-    robot_sdf = os.path.join(tb3_models_path, 'turtlebot3_waffle', 'model.sdf')
     spawn_robot = Node(
         package='ros_gz_sim',
         executable='create',

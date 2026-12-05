@@ -271,6 +271,6 @@
         <collide_bitmask>0x01</collide_bitmask>
       </collision>
     </link>
+    <static>true</static>
   </model>
-  <static>true</static>
 </sdf>
