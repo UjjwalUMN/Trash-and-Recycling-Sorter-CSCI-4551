@@ -11,11 +11,12 @@ import cv2 as cv
 
 # Each color: (lowest R, G, B), (highest R, G, B), corresponding bin
 # The range is to account for lighting and shadows
+# 30's are to account for noise
 COLOR_TO_BIN = {
-    'red':     ((60, 0, 0), (255, 50, 50), 'landfill'),     # boot
-    'green':   ((0, 60, 0), (50, 255, 50), 'compost'),      # banana, orange
-    'blue':    ((0, 0, 60), (50, 50, 255), 'recycling'),    # cans
-    'magenta': ((60, 0, 60), (255, 50, 255), 'paper'),      # cardboard
+    'red':     ((90, 0, 0), (255, 30, 30), 'landfill'),     # boot
+    'green':   ((0, 90, 0), (30, 255, 30), 'compost'),      # banana, orange
+    'blue':    ((0, 0, 90), (30, 30, 255), 'recycling'),    # cans
+    'magenta': ((90, 0, 90), (255, 30, 255), 'paper'),      # cardboard
 }
 
 # This function was made with the help of this tutorial: https://pyimagesearch.com/2021/02/22/opencv-connected-component-labeling-and-analysis/
@@ -69,17 +70,17 @@ def getPosition(u, v, width, height):
 
 # This method was created with the help of this tutorial: https://automaticaddison.com/how-to-create-a-tf-listener-using-ros-2-and-python/
 def eulerFromQuaternion(x, y, z, w):
-    t0 = +2.0 * (w * x + y * z)
-    t1 = +1.0 - 2.0 * (x * x + y * y)
+    t0 = 2.0 * (w * x + y * z)
+    t1 = 1.0 - 2.0 * (x * x + y * y)
     rollX = math.atan2(t0, t1)
       
-    t2 = +2.0 * (w * y - z * x)
-    t2 = +1.0 if t2 > +1.0 else t2
-    t2 = -1.0 if t2 < -1.0 else t2
+    t2 = 2.0 * (w * y - z * x)
+    t2 = 1.0 if t2 > +1.0 else t2
+    t2 = 1.0 if t2 < -1.0 else t2
     pitchY = math.asin(t2)
      
-    t3 = +2.0 * (w * z + x * y)
-    t4 = +1.0 - 2.0 * (y * y + z * z)
+    t3 = 2.0 * (w * z + x * y)
+    t4 = 1.0 - 2.0 * (y * y + z * z)
     yawZ = math.atan2(t3, t4)
      
     return rollX, pitchY, yawZ # in radians
@@ -141,7 +142,7 @@ class Perception(Node):
         p1 = np.array([forward, left, 0.0])  
         p0 = R01 @ p1 + d01
 
-        return p0[0], p0[1]
+        return p0
 
 
     def imageCallback(self, msg):
