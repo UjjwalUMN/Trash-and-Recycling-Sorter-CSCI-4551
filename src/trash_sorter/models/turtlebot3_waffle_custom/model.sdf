@@ -701,13 +701,13 @@
       <axis>
         <xyz>0 1 0</xyz>
         <limit>
-          <lower>-1.25</lower>
-          <upper>0.02</upper>
-          <effort>50</effort>
-          <velocity>2.0</velocity>
+          <lower>-0.02</lower>
+          <upper>1.25</upper>
+          <effort>15</effort>
+          <velocity>1.0</velocity>
         </limit>
         <dynamics>
-          <damping>0.5</damping>
+          <damping>1.5</damping>
         </dynamics>
       </axis>
     </joint>
@@ -721,7 +721,65 @@
       <d_gain>3</d_gain>
     </plugin>
 
+    <plugin filename="gz-sim-detachable-joint-system"
+            name="gz::sim::systems::DetachableJoint">
+      <parent_link>shovel_link</parent_link>
+      <child_model>boot</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/shovel/attach_boot</attach_topic>
+      <detach_topic>/shovel/detach_boot</detach_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+    </plugin>
 
-        
+    <plugin filename="gz-sim-detachable-joint-system"
+            name="gz::sim::systems::DetachableJoint">
+      <parent_link>shovel_link</parent_link>
+      <child_model>orange</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/shovel/attach_orange</attach_topic>
+      <detach_topic>/shovel/detach_orange</detach_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+    </plugin>
+
+    <plugin filename="gz-sim-detachable-joint-system"
+            name="gz::sim::systems::DetachableJoint">
+      <parent_link>shovel_link</parent_link>
+      <child_model>banana</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/shovel/attach_banana</attach_topic>
+      <detach_topic>/shovel/detach_banana</detach_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+    </plugin>
+
+    <plugin filename="gz-sim-detachable-joint-system"
+            name="gz::sim::systems::DetachableJoint">
+      <parent_link>shovel_link</parent_link>
+      <child_model>can</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/shovel/attach_can</attach_topic>
+      <detach_topic>/shovel/detach_can</detach_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+    </plugin>
+
+    <plugin filename="gz-sim-detachable-joint-system"
+            name="gz::sim::systems::DetachableJoint">
+      <parent_link>shovel_link</parent_link>
+      <child_model>bottle</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/shovel/attach_bottle</attach_topic>
+      <detach_topic>/shovel/detach_bottle</detach_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+    </plugin>
+
+    <plugin filename="gz-sim-detachable-joint-system"
+            name="gz::sim::systems::DetachableJoint">
+      <parent_link>shovel_link</parent_link>
+      <child_model>cardboard</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/shovel/attach_cardboard</attach_topic>
+      <detach_topic>/shovel/detach_cardboard</detach_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+    </plugin>
+
   </model>
 </sdf>

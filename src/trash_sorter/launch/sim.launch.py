@@ -1,7 +1,7 @@
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription, SetEnvironmentVariable, TimerAction
+from launch.actions import IncludeLaunchDescription, SetEnvironmentVariable, TimerAction, ExecuteProcess
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
 
@@ -96,6 +96,27 @@ def generate_launch_description():
     camera_bridge = Node(package='ros_gz_image', executable='image_bridge',
                          arguments=['/camera/image_raw'], output='screen')
 
+    shovel_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        arguments=[
+            '/shovel/angle@std_msgs/msg/Float64]gz.msgs.Double',
+            '/shovel/attach_boot@std_msgs/msg/Empty]gz.msgs.Empty',
+            '/shovel/detach_boot@std_msgs/msg/Empty]gz.msgs.Empty',
+            '/shovel/attach_orange@std_msgs/msg/Empty]gz.msgs.Empty',
+            '/shovel/detach_orange@std_msgs/msg/Empty]gz.msgs.Empty',
+            '/shovel/attach_banana@std_msgs/msg/Empty]gz.msgs.Empty',
+            '/shovel/detach_banana@std_msgs/msg/Empty]gz.msgs.Empty',
+            '/shovel/attach_can@std_msgs/msg/Empty]gz.msgs.Empty',
+            '/shovel/detach_can@std_msgs/msg/Empty]gz.msgs.Empty',
+            '/shovel/attach_bottle@std_msgs/msg/Empty]gz.msgs.Empty',
+            '/shovel/detach_bottle@std_msgs/msg/Empty]gz.msgs.Empty',
+            '/shovel/attach_cardboard@std_msgs/msg/Empty]gz.msgs.Empty',
+            '/shovel/detach_cardboard@std_msgs/msg/Empty]gz.msgs.Empty',
+        ],
+        output='screen'
+    )
+
     bridge = Node(package='ros_gz_bridge', executable='parameter_bridge',
         arguments=['--ros-args', '-p', 'config_file:=' + os.path.join(
             tb3_share, 'params', 'turtlebot3_waffle_bridge.yaml')], output='screen')
@@ -111,6 +132,7 @@ def generate_launch_description():
         delayed_spawn,
         delayed_robot_spawn,
         camera_bridge,
+        shovel_bridge,
         bridge,
         robot_state_publisher
     ])
