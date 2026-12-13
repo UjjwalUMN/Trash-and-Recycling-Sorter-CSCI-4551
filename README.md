@@ -114,7 +114,13 @@ ros2 topic pub --once /shovel/attach_OBJECT std_msgs/msg/Empty "{}"
 
 Once you reach the edge of the platform, run
 ```
+ros2 topic pub --once /shovel/angle std_msgs/msg/Float64 "{data: 0.4}"
 ros2 topic pub --once /shovel/detach_OBJECT std_msgs/msg/Empty "{}"
+```
+
+To tilt the shovel back down, run
+```
+ros2 topic pub --once /shovel/angle std_msgs/msg/Float64 "{data: 0.0}"
 ```
 
 
