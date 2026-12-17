@@ -122,8 +122,25 @@ To tilt the shovel back down, run
 ```
 ros2 topic pub --once /shovel/angle std_msgs/msg/Float64 "{data: 0.0}"
 ```
+## Running Navigation
+To run nav2 run this code in a new terminal
+```
+ros2 launch nav2_bringup bringup_launch.py \
+map:=$HOME/sorter_ws/maps/my_map.yaml \
+params_file:=$HOME/sorter_ws/config/nav2_fixed.yaml \
+use_sim_time:=True \
+autostart:=True \
+use_composition:=False
 
-
+```
+Next open the rviz window using a new terminal
+```
+ros2 launch nav2_bringup bringup_launch.py \
+map:=/home/bel00002/sorter_ws/maps/my_map.yaml \
+use_sim_time:=True
+```
+once the rviz window opens, make sure the map appears
+then select the 2d pose estimate and then use nav2 goal to select a destination
 ## Layout
  
 All project code lives in one package, `src/trash_sorter/`:
