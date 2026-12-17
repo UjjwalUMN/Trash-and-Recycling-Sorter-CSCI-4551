@@ -131,13 +131,10 @@ params_file:=$HOME/sorter_ws/config/nav2_fixed.yaml \
 use_sim_time:=True \
 autostart:=True \
 use_composition:=False
-
 ```
 Next open the rviz window using a new terminal
 ```
-ros2 launch nav2_bringup bringup_launch.py \
-map:=/home/bel00002/sorter_ws/maps/my_map.yaml \
-use_sim_time:=True
+ros2 launch nav2_bringup rviz_launch.py
 ```
 once the rviz window opens, make sure the map appears
 then select the 2d pose estimate and then use nav2 goal to select a destination
