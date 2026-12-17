@@ -62,7 +62,10 @@
       </collision>
       <visual name="visual">
         <geometry>
-          <mesh><uri>model://orange/meshes/textured.obj</uri></mesh>
+          <mesh>
+            <uri>model://orange/meshes/textured.obj</uri>
+            <scale>2 2 2</scale>
+          </mesh>
         </geometry>
         <material>
           <ambient>0.0 1.0 0.0 1</ambient>
