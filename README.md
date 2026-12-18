@@ -104,23 +104,7 @@ ros2 topic pub --once /shovel/detach_boot std_msgs/msg/Empty "{}"
 ```
 This removes the temporary joints that the objects spawn with so this has to be done so that the objects don't move with the robot
 
-Now in another terminal run
-```
-ros2 run turtlebot3_teleop teleop_keyboard
-```
 
-Once you reach the edge of the platform, run
-```
-ros2 topic pub --once /shovel/angle std_msgs/msg/Float64 "{data: 0.4}"
-ros2 topic pub --once /shovel/detach_OBJECT std_msgs/msg/Empty "{}"
-ros2 topic pub --once /shovel/reset std_msgs/msg/String "{data: ''}"
-
-```
-
-To tilt the shovel back down, run
-```
-ros2 topic pub --once /shovel/angle std_msgs/msg/Float64 "{data: 0.0}"
-```
 ## Running Navigation
 To run nav2 run this code in a new terminal
 ```
