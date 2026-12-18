@@ -118,8 +118,8 @@ def generate_launch_description():
     )
 
     bridge = Node(package='ros_gz_bridge', executable='parameter_bridge',
-        arguments=['--ros-args', '-p', 'config_file:=' + os.path.join(
-            tb3_share, 'params', 'turtlebot3_waffle_bridge.yaml')], output='screen')
+        arguments=['--ros-args', '-p', 'config_file:=' + os.path.expanduser(
+            '~/sorter_ws/config/waffle_bridge.yaml')], output='screen')
 
     robot_state_publisher = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
