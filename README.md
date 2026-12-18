@@ -130,7 +130,11 @@ use_sim_time:=True \
 autostart:=True \
 use_composition:=False
 ```
-Next open the rviz window using a new terminal
+Next, run navigation in a new terminal
+```
+ros2 run trash_sorter navigation
+```
+If you want to open the rviz window with the map, then open a new terminal and run this command
 ```
 ros2 launch nav2_bringup rviz_launch.py use_sim_time:=True
 ```
