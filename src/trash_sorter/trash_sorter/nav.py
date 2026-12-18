@@ -32,7 +32,7 @@ class Navigation(BasicNavigator):
         self.trashSub = self.create_subscription(PoseArray, '/trash/trash', trash_callback, 10)
         self.compSub = self.create_subscription(PoseArray, '/trash/compost', comp_callback, 10)
         self.paperSub = self.create_subscription(PoseArray, '/trash/paper', paper_callback, 10)
-        self.recycleSub = self.create_subscription(PoseArray, '/trash/recycle', recycle_callback, 10)
+        self.recycleSub = self.create_subscription(PoseArray, '/trash/recycling', recycle_callback, 10)
 
 def trash_callback(msg):
    trash['trash'] = msg
