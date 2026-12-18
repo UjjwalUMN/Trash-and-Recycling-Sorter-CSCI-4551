@@ -18,7 +18,6 @@
                 <geometry>
                     <mesh>
                         <uri>meshes/Banana.dae</uri>
-                        <scale>2 2 2</scale>
                     </mesh>
                 </geometry>
             </collision>
