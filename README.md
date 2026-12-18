@@ -92,9 +92,8 @@ Launch the simulator and in another terminal, run
 ```
 ros2 run trash_sorter manipulation
 ```
-Objects attach automatically
 
-In another terminal run
+Objects attach automatically, but MUST be manually detached first. In another terminal run
 ```
 ros2 topic pub --once /shovel/detach_orange std_msgs/msg/Empty "{}"
 ros2 topic pub --once /shovel/detach_banana std_msgs/msg/Empty "{}"
