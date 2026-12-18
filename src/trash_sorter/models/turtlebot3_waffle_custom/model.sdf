@@ -690,9 +690,18 @@
           </box>
         </geometry>
       </collision>
+
+    <sensor name="shovel_lip_contact" type="contact">
+        <contact>
+          <collision>shovel_lip_collision</collision>
+        </contact>
+        <always_on>true</always_on>
+        <update_rate>50</update_rate>
+        <topic>/shovel/lip_contact</topic>
+      </sensor>
     </link>
 
-    <!-- Tilting joint (UNTESTED) -->
+    <!-- Tilting joint -->
     <joint name="shovel_joint" type="revolute">
       <parent>base_link</parent>
       <child>shovel_link</child>
