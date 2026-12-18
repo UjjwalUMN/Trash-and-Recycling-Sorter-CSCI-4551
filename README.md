@@ -132,7 +132,7 @@ use_composition:=False
 ```
 Next open the rviz window using a new terminal
 ```
-ros2 launch nav2_bringup rviz_launch.py
+ros2 launch nav2_bringup rviz_launch.py use_sim_time:=True
 ```
 once the rviz window opens, make sure the map appears
 then select the 2d pose estimate and then use nav2 goal to select a destination
