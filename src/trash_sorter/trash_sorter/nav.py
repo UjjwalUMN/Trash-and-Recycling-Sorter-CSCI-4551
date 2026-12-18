@@ -131,7 +131,12 @@ def nearest_item(trash, x, y):
                nearest = (itemX, itemY, bin)
 
 
-   return nearest 
+   return nearest
+
+def wait(navigator, seconds):
+    end = time.time() + seconds
+    while time.time() < end:
+        rclpy.spin_once(navigator, timeout_sec=0.1)
 
 
 
@@ -194,6 +199,9 @@ def main():
 
     for i in range(10):
         print(f"\nLooking for trash")
+        if not go_to(navigator, 0.0, 0.0, 0.0):
+            break
+        wait(navigator, 3.0)
         item = nearest_item(trash, 0, 0) # starts at 0,0
         if item is None:
             print("No trash is view")
