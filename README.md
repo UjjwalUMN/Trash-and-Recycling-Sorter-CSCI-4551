@@ -89,7 +89,11 @@ The RGB color ranges, to account for shading and lighting, and the color-to-bin 
 ## Running Manipulation
 
 Launch the simulator and in another terminal, run 
+```
+ros2 run trash_sorter manipulation
+```
 
+Objects attach automatically, but MUST be manually detached first. In another terminal run
 ```
 ros2 topic pub --once /shovel/detach_orange std_msgs/msg/Empty "{}"
 ros2 topic pub --once /shovel/detach_banana std_msgs/msg/Empty "{}"
@@ -105,25 +109,33 @@ Now in another terminal run
 ros2 run turtlebot3_teleop teleop_keyboard
 ```
 
-Movement is same as labs. Making the object meshes compatible with the shovel is a work in progress, pls test with the banana.
-
-When you want to attach an object to the shovel, run 
-```
-ros2 topic pub --once /shovel/attach_OBJECT std_msgs/msg/Empty "{}"
-```
-
 Once you reach the edge of the platform, run
 ```
 ros2 topic pub --once /shovel/angle std_msgs/msg/Float64 "{data: 0.4}"
 ros2 topic pub --once /shovel/detach_OBJECT std_msgs/msg/Empty "{}"
+ros2 topic pub --once /shovel/reset std_msgs/msg/String "{data: ''}"
+
 ```
 
 To tilt the shovel back down, run
 ```
 ros2 topic pub --once /shovel/angle std_msgs/msg/Float64 "{data: 0.0}"
 ```
-
-
+## Running Navigation
+To run nav2 run this code in a new terminal
+```
+ros2 launch nav2_bringup bringup_launch.py \
+map:=$HOME/sorter_ws/maps/my_map.yaml \
+use_sim_time:=True \
+autostart:=True \
+use_composition:=False
+```
+Next open the rviz window using a new terminal
+```
+ros2 launch nav2_bringup rviz_launch.py
+```
+once the rviz window opens, make sure the map appears
+then select the 2d pose estimate and then use nav2 goal to select a destination
 ## Layout
  
 All project code lives in one package, `src/trash_sorter/`:

@@ -50,6 +50,7 @@ def differentiateObjects(image, low, high):
 
 def getPosition(u, v, width, height):
     # Camera geometry: focal length f (pixels) and principal point (x, y)
+    # This source helped with the math: https://learnopencv.com/approximate-focal-length-for-webcams-and-cell-phone-cameras/
     f = (width / 2) / np.tan(1.02974 / 2) # FOV = 1.02974 from waffle model.sdf
     x = width / 2
     y = height / 2
