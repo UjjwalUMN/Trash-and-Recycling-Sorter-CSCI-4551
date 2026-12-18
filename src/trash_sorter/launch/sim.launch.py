@@ -24,7 +24,7 @@ def generate_launch_description():
         value=gz_resource_path
     )
 
-    world_file = os.path.join(tb3_share, 'worlds', 'empty_world.world')
+    world_file = os.path.join(pkg_share, 'worlds', 'empty_world.world')
     gz_sim = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(ros_gz_sim_share, 'launch', 'gz_sim.launch.py')
@@ -113,7 +113,7 @@ def generate_launch_description():
             '/shovel/detach_bottle@std_msgs/msg/Empty]gz.msgs.Empty',
             '/shovel/attach_cardboard@std_msgs/msg/Empty]gz.msgs.Empty',
             '/shovel/detach_cardboard@std_msgs/msg/Empty]gz.msgs.Empty',
-        ],
+            '/world/default/model/turtlebot3_waffle/link/shovel_link/sensor/shovel_lip_contact/contact@ros_gz_interfaces/msg/Contacts[gz.msgs.Contacts',        ],
         output='screen'
     )
 
