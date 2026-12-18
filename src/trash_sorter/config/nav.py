@@ -32,7 +32,17 @@ def go_to(navigator, x, y):
 def main():
     rclpy.init()
 
-    navigator = BasicNavigator()
+    navigator = BasicNavigator(
+        node_name='basic_navigator',
+        namespace='',
+        parameters=[Parameter('use_sim_time', Parameter.Type.BOOL, True)]
+    )
+     # Allow a brief moment for the /clock subscriber to receive sim time
+    while navigator.get_clock().now().nanoseconds == 0:
+        rclpy.spin_once(navigator, timeout_sec=0.1)
+
+    initial_pose = create_pose(navigator, 0.0, 0.0, 0.0)
+    navigator.setInitialPose(initial_pose)
 
     navigator.waitUntilNav2Active()
 
