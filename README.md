@@ -126,6 +126,7 @@ To run nav2 run this code in a new terminal
 ```
 ros2 launch nav2_bringup bringup_launch.py \
 map:=$HOME/sorter_ws/maps/my_map.yaml \
+params_file:=$HOME/sorter_ws/src/trash_sorter/nav2_params.yaml \
 use_sim_time:=True \
 autostart:=True \
 use_composition:=False

@@ -37,6 +37,7 @@ setup(
         'console_scripts': [
             'perception = trash_sorter.perception:main',
             'manipulation = trash_sorter.manipulation:main',
+            'navigation = trash_sorter.nav:main',
         ],
     },
 )

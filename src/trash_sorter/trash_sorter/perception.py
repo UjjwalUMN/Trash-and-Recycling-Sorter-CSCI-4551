@@ -13,7 +13,7 @@ import cv2 as cv
 # The range is to account for lighting and shadows
 # 30's are to account for noise
 COLOR_TO_BIN = {
-    'red':     ((90, 0, 0), (255, 30, 30), 'landfill'),     # boot
+    'red':     ((90, 0, 0), (255, 30, 30), 'trash'),     # boot
     'green':   ((0, 90, 0), (30, 255, 30), 'compost'),      # banana, orange
     'blue':    ((0, 0, 90), (30, 30, 255), 'recycling'),    # cans
     'magenta': ((90, 0, 90), (255, 30, 255), 'paper'),      # cardboard
@@ -102,7 +102,7 @@ class Perception(Node):
         self.tf_listener = TransformListener(self.tf_buffer, self)
 
         # publishers
-        self.publisherLandfill = self.create_publisher(PoseArray, '/trash/landfill', 10)
+        self.publishertrash = self.create_publisher(PoseArray, '/trash/trash', 10)
         self.publisherCompost = self.create_publisher(PoseArray, '/trash/compost', 10)
         self.publisherRecycle = self.create_publisher(PoseArray, '/trash/recycling', 10)
         self.publisherPaper = self.create_publisher(PoseArray, '/trash/paper', 10)
@@ -168,8 +168,8 @@ class Perception(Node):
                         pose.position.y = fixed[1]
                         poseArray.poses.append(pose)
 
-            if binName == 'landfill':
-                self.publisherLandfill.publish(poseArray)
+            if binName == 'trash':
+                self.publishertrash.publish(poseArray)
             elif binName == 'compost':
                 self.publisherCompost.publish(poseArray)
             elif binName == 'recycling':
