@@ -10,7 +10,7 @@ from std_msgs.msg import Empty, Float64, String
 BINS = {
    "comp": (0.414, -3.29),
    "recycle": (-3.09, -2.03),
-   "trash": (-7.34, -0.305),
+   "trash": (-7.50, -0.422),
    "paper": (-11.6, 1.11)
 }
 
